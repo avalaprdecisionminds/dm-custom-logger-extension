@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:DM-logger="http://www.mulesoft.org/schema/mule/DM-logger" xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/DM-logger http://www.mulesoft.org/schema/mule/DM-logger/current/mule-DM-logger.xsd">
+
+    <DM-logger:config name="DM_Logger_Config" doc:name="DM's Logger Config" doc:id="84bd2712-015b-46b8-93e9-94536774b8ad"
+                      applicationVersion="#['1']" encryptionAlgorithm="AES_256_CBC" encryptionKey="example"/>
+
+    <DM-logger:config name="DM_Logger_Config_Json" doc:name="DM's Logger Config" doc:id="84bd2712-015b-46b8-93e9-94536774b8ad"
+                        applicationVersion="#['1']" encryptionAlgorithm="AES_256_CBC" encryptionKey="example" formatAsJson="true"/>
+
+    <flow name="custom-logger-configFlow" doc:id="0068e855-24dc-41a4-8e13-41ca38de99ba">
+        <set-variable value="#[{'traceId': '76d5bcae3d49ff2e1b5ace9f0dcbee42','spanId': 'fa6fbe46daf007b9','spanIdLong': '18045851443427018681','traceparent': '00-76d5bcae3d49ff2e1b5ace9f0dcbee42-fa6fbe46daf007b9-01','TRACE_TRANSACTION_ID': 'bfacf7c0-d583-11ee-adfa-bcd074a0357f','traceIdLongLowPart': '1971114969454603842'}]" doc:name="Set Variable" doc:id="d7a7dade-4453-40cb-97bc-3ca7034372c6" variableName="OTEL_TRACE_CONTEXT"/>
+        <DM-logger:log doc:name="Custom logger" doc:id="3a7b6ada-78ef-4f32-a14d-df126c8f887d"
+                         config-ref="DM_Logger_Config" correlationId="#['static-correlation-id']"
+                         message="#['Added static correlation id on logger']"
+                         payload="&#34;Example Payload&#34;"/>
+        <DM-logger:log doc:name="Custom logger" doc:id="322979c8-a722-4fea-a272-cf579529c78c"
+                         config-ref="DM_Logger_Config" message="#['Logger should get correlation id from event']"/>
+        <DM-logger:log doc:name="Custom logger" doc:id="322979c8-a722-4fea-a272-cf579529c78c"
+                         config-ref="DM_Logger_Config_Json" message="#['Logger printed as JSON String']"/>
+    </flow>
+</mule>

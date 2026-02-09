@@ -1,0 +1,14 @@
+*.DS_Store
+.idea/
+target/
+*.iml
+anypoint-pom.xml
+deploy_check*.log
+deploy_output.txt
+deploy_full_debug.log
+target/
+.settings/
+.project
+.classpath
+*.log
+

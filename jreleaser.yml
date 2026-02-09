@@ -1,0 +1,56 @@
+project:
+  name: mule-custom-logger
+  description: MuleSoft Custom Logger to replace default logger 
+  longDescription: |
+    The purpose of this Mule extension is to provide a robust and highly customizable logger for MuleSoft users
+  tags:
+    - mule
+  java:
+    groupId: com.dm.mule
+    version: 8
+
+release:
+  github:
+    owner: 'dm'
+    overwrite: true
+    draft: false
+    sign: true
+    releaseName: '{{tagName}}'
+    skipTag: false
+    milestone:
+      close: false
+    changelog:
+      skipMergeCommits: true
+      formatted: ALWAYS
+      preset: conventional-commits
+      format: '- {{commitShortHash}} {{commitTitle}}'
+      contributors:
+        format: '- {{contributorName}}{{#contributorUsernameAsLink}} ({{.}}){{/contributorUsernameAsLink}}'
+      labelers:
+        - label: 'dependencies'
+          title: 'chore(deps):'
+          order: 130
+      categories:
+        - title: '⚙️  Dependencies'
+          key: 'dependencies'
+          order: 80
+          labels:
+            - 'dependencies'
+      hide:
+        categories:
+          - 'merge'
+        contributors:
+          - 'GitHub'
+
+checksum:
+  individual: true
+
+signing:
+  active: ALWAYS
+  armored: true
+  mode: MEMORY
+
+distributions:
+  mule-health-check-api:
+    artifacts:
+      - path: target/mule-custom-logger-{{projectVersion}}-mule-plugin.jar

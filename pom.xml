@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- Use your Anypoint org ID -->
+	<groupId>3ebc293d-a9fd-44a6-ad90-1b301b6113e3</groupId>
+	<artifactId>mule-custom-logger</artifactId>
+	<version>1.0.50</version>
+	<packaging>mule-extension</packaging>
+	<name>mule-custom-logger-demo</name>
+	<description>Mule Custom Logger module for structured logging</description>
+
+	<!-- Mule modules parent for Mule 4 extensions -->
+	<parent>
+		<groupId>org.mule.extensions</groupId>
+		<artifactId>mule-modules-parent</artifactId>
+		<version>1.1.0</version>
+	</parent>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<maven.compiler.source>1.8</maven.compiler.source>
+		<maven.compiler.target>1.8</maven.compiler.target>
+
+		<!-- Mule runtime API compatibility -->
+		<app.runtime>4.7.4</app.runtime>
+	</properties>
+
+	<build>
+		<plugins>
+
+			<!-- Maven Clean Plugin: Remove deploy_check logs -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-clean-plugin</artifactId>
+				<version>3.3.1</version>
+				<configuration>
+					<filesets>
+						<fileset>
+							<directory>${project.basedir}</directory>
+							<includes>
+								<include>deploy_check*.log</include>
+							</includes>
+						</fileset>
+					</filesets>
+				</configuration>
+			</plugin>
+
+			<!-- Mule Maven Plugin (required for Exchange publish) -->
+			<plugin>
+				<groupId>org.mule.tools.maven</groupId>
+				<artifactId>mule-maven-plugin</artifactId>
+				<version>4.5.3</version>
+				<extensions>true</extensions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.mule.tools.maven</groupId>
+				<artifactId>exchange-mule-maven-plugin</artifactId>
+				<!-- Use a recent version; 0.1.7 is current in docs -->
+				<version>0.1.7</version>
+				<executions>
+					<!-- Runs before deploy, creates runId / preconditions -->
+					<execution>
+						<id>validate</id>
+						<phase>validate</phase>
+						<goals>
+							<goal>exchange-pre-deploy</goal>
+						</goals>
+					</execution>
+					<!-- Calls Exchange to register the asset -->
+					<execution>
+						<id>deploy</id>
+						<phase>deploy</phase>
+						<goals>
+							<goal>exchange-deploy</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
+			<!-- MUnit plugin -->
+			<plugin>
+				<groupId>com.mulesoft.munit</groupId>
+				<artifactId>munit-extensions-maven-plugin</artifactId>
+				<version>1.4.0</version>
+				<dependencies>
+					<dependency>
+						<groupId>com.mulesoft.munit</groupId>
+						<artifactId>munit-runner</artifactId>
+						<version>2.3.8</version>
+						<classifier>mule-plugin</classifier>
+					</dependency>
+					<dependency>
+						<groupId>com.mulesoft.munit</groupId>
+						<artifactId>munit-tools</artifactId>
+						<version>2.3.8</version>
+						<classifier>mule-plugin</classifier>
+					</dependency>
+				</dependencies>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-install-plugin</artifactId>
+				<version>2.5.2</version>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-deploy-plugin</artifactId>
+				<version>2.8.2</version>
+			</plugin>
+
+		</plugins>
+	</build>
+
+	<dependencies>
+
+		<!-- Mule Modules -->
+		<dependency>
+			<groupId>org.mule.modules</groupId>
+			<artifactId>mule-compression-module</artifactId>
+			<version>2.1.1</version>
+			<classifier>mule-plugin</classifier>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-api</artifactId>
+			<version>2.17.1</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>com.mulesoft.modules</groupId>
+			<artifactId>mule-cryptography-module</artifactId>
+			<version>1.3.8</version>
+			<classifier>mule-plugin</classifier>
+		</dependency>
+
+		<!-- Jackson for ObjectMapper in tests -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<version>2.15.4</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- JSON parsing -->
+		<dependency>
+			<groupId>com.google.code.gson</groupId>
+			<artifactId>gson</artifactId>
+			<version>2.11.0</version>
+		</dependency>
+
+		<!-- Provide ApplicationStartup class required by Mule tests -->
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-core</artifactId>
+			<version>5.3.30</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-beans</artifactId>
+			<version>5.3.30</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-context</artifactId>
+			<version>5.3.30</version>
+			<scope>provided</scope>
+		</dependency>
+	</dependencies>
+
+	<!-- MuleSoft Repositories -->
+	<repositories>
+		<repository>
+			<id>mulesoft-releases</id>
+			<url>https://repository.mulesoft.org/releases/</url>
+		</repository>
+
+		<repository>
+			<id>anypoint-exchange-v3</id>
+			<url>https://maven.anypoint.mulesoft.com/api/v3/organizations/3ebc293d-a9fd-44a6-ad90-1b301b6113e3/maven</url>
+		</repository>
+	</repositories>
+
+	<!-- IMPORTANT: plugin repo so Maven can resolve mule-extensions-maven-plugin 
+		from parent -->
+	<pluginRepositories>
+		<pluginRepository>
+			<id>mulesoft-releases</id>
+			<url>https://repository.mulesoft.org/releases/</url>
+		</pluginRepository>
+	</pluginRepositories>
+
+	<!-- Required to deploy using "mvn deploy" -->
+	<distributionManagement>
+		<repository>
+			<id>anypoint-exchange-v3</id>
+			<url>https://maven.anypoint.mulesoft.com/api/v3/organizations/3ebc293d-a9fd-44a6-ad90-1b301b6113e3/maven</url>
+		</repository>
+	</distributionManagement>
+
+</project>

@@ -1,0 +1,5 @@
+{
+    "name": "mule-custom-logger-demo",
+    "minMuleVersion": "4.7.4",
+    "javaSpecificationVersions": ["8"]
+}
